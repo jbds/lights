@@ -145,12 +145,23 @@ fn get_dmx_port() -> Option<TTYPort> {
     //let serial_port_name = "/dev/serial0"; 
     #[cfg(target_arch = "aarch64")]
     let serial_port_name = "/dev/ttyUSB0"; 
+    let serial_port_name_last_chance = "/dev/serial0";
     let result = dmx::open_serial(serial_port_name);
     match result {
         Ok(pn) => Some(pn),
         Err(e) => {
-            println!("Serial port '{}' is returning an error: '{}'", serial_port_name, e);
-            None
+            println!("Serial port '{}' is returning an error: '{}'\nWill try alternative '{}'", serial_port_name, e, serial_port_name_last_chance);
+            let result2 = dmx::open_serial(serial_port_name_last_chance);
+            match result2 {
+                Ok(pn) => {
+                    println!("Alternative '{}' exists and will be used", serial_port_name_last_chance);
+                    Some(pn)
+                },
+                Err(e) => {
+                    println!("'{}' is returning an error: '{}' - giving up!", serial_port_name_last_chance, e);
+                    None
+                }
+            }
         }
     }
 }

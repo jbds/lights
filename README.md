@@ -15,5 +15,7 @@ nmtui
 
 # Hardware spec
 Raspberry Pi 4 Model B  
-AB Electronics RS485 serial interface development board hard wired to DMX 3-pin female connector  
 5V 3A AC adapter
+Serial interface options:
+1. AB Electronics RS485 serial interface development board hard wired to DMX 3-pin female connector  
+2. Any USB to DMX adapter cable that uses FTDI FT232 chip
